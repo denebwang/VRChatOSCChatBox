@@ -1,0 +1,23 @@
+<u:UrsaWindow xmlns="https://github.com/avaloniaui"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:vm="using:VRChatOSCChatBox.ViewModels"
+              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+              xmlns:u="https://irihi.tech/ursa"
+              xmlns:views="clr-namespace:VRChatOSCChatBox.Views"
+              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+              Width="1000"
+              Height="800"
+              x:Class="VRChatOSCChatBox.Views.MainWindow"
+              x:DataType="vm:MainWindowViewModel"
+              Icon="/Assets/avalonia-logo.ico"
+              Title="{Binding WindowTitle}">
+    <u:UrsaWindow.LeftContent>
+        <u:ToolBar>
+        </u:ToolBar>
+    </u:UrsaWindow.LeftContent>
+    <u:UrsaWindow.TitleBarContent>
+        <TextBlock Text="{Binding WindowTitle}" TextAlignment="Center" Margin="0 10 0 0 " />
+    </u:UrsaWindow.TitleBarContent>
+    <views:MainView />
+</u:UrsaWindow>

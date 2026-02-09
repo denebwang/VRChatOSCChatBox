@@ -1,0 +1,41 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:VRChatOSCChatBox.ViewModels"
+             xmlns:resources="clr-namespace:VRChatOSCChatBox.Resources"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="viewModels:MainWindowViewModel"
+             x:Class="VRChatOSCChatBox.Views.MainView">
+    <Panel Margin="0 40 0 0 ">
+        <Panel.Styles>
+            <Style Selector="Grid.Blur">
+                <Setter Property="Effect" Value="blur(10)" />
+            </Style>
+        </Panel.Styles>
+        <Grid Margin="10 0" RowDefinitions="*,Auto">
+            <StackPanel>
+                <ToggleSwitch IsChecked="{Binding UseCtrlEnter}"
+                              OnContent="{x:Static resources:Localization.Enter_Switch_On}"
+                              OffContent="{x:Static resources:Localization.Enter_Switch_Off}" />
+                <TextBox AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         MinHeight="500"
+                         TextAlignment="Start"
+                         VerticalContentAlignment="Top"
+                         Text="{Binding Text}">
+                    <TextBox.KeyBindings>
+                        <KeyBinding Gesture="Enter" Command="{Binding SendOnEnterCommand}" />
+                        <KeyBinding Gesture="Ctrl+Enter" Command="{Binding SendOnCtrlEnterCommand}" />
+                    </TextBox.KeyBindings>
+                </TextBox>
+                <Button Content="{x:Static resources:Localization.Button_Send}" Command="{Binding SendOscCommand}"></Button>
+            </StackPanel>
+            <TextBlock Grid.Row="1"
+                       Text="{Binding VersionInfo}"
+                       HorizontalAlignment="Right"
+                       Margin="0 8 0 0"
+                       Opacity="0.7" />
+        </Grid>
+    </Panel>
+</UserControl>
